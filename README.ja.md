@@ -2,6 +2,8 @@
 
 TripCastのAndroidアプリに天気・大気質・都市情報・旅行先推薦を提供するFastAPIサーバーです。OpenWeather APIのデータを旅行日程に合わせて整形し、Firestoreに保存された天気情報の変化を監視する処理も備えています。
 
+> ※ 本リポジトリは開発当時の成果物を紹介するものです。外部APIやクラウドサービスの稼働状況によっては、現在そのまま動作しない場合があります。
+
 [プロジェクト全体の紹介](https://github.com/Mobile-Programming-Team1/TripCast)
 
 ## 技術スタック
@@ -20,13 +22,7 @@ TripCastのAndroidアプリに天気・大気質・都市情報・旅行先推�
 | GET | `/cities` | 対応都市一覧の取得 |
 | GET | `/recommendation` | 指定の天気・日付に対応する都市の推薦 |
 
-API仕様の詳細は起動後のSwagger UI（`http://localhost:8000/docs`）から確認できます。
-
-### APIリクエスト例
-
-```bash
-curl -X POST "http://localhost:8000/weather/?city=Seoul&start_date=20250605&end_date=20250605"
-```
+API仕様の確認にはFastAPIのOpenAPI・Swagger UIを利用する構成です。
 
 ## ソース構成
 
@@ -66,23 +62,6 @@ flowchart TD
 ```
 
 現在の `app/weather_checker.py` はテスト用に10秒間隔に設定されています。FastAPI起動時にバックグラウンドスレッドで監視処理が開始されます。運用時は監視頻度や通知の重複防止、エラー時の再試行などを調整する想定です。
-
-## 起動方法
-
-OpenWeatherおよびFirebaseの接続設定を準備してください。APIキーやサービスアカウントの秘密鍵は環境変数や安全な設定ファイルで管理します。
-
-Docker Composeを利用する場合：
-
-```bash
-docker compose up -d --build
-```
-
-ローカルで実行する場合：
-
-```bash
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
 
 ## 関連リポジトリ
 
