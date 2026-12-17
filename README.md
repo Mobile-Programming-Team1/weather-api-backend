@@ -1,7 +1,5 @@
 # TripCast — Weather API Backend
 
-[日本語版 README](./README.ja.md)
-
 TripCastのAndroidアプリに天気・大気質・都市情報・旅行先推薦を提供するFastAPIサーバーです。OpenWeather APIのデータを旅行日程に合わせて整形し、Firestoreに保存された天気情報の変化を監視する処理も備えています。
 
 > ※ 本リポジトリは開発当時の成果物を紹介するものです。外部APIやクラウドサービスの稼働状況によっては、現在そのまま動作しない場合があります。
